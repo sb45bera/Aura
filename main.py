@@ -8,14 +8,17 @@ load_dotenv()
 BOT_TOKEN = os.getenv('BOT_TOKEN')
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await update.message.reply_text('Hello! I am your bot. Start customizing me!')
+    if update.message:
+        await update.message.reply_text('Hello! I am your bot. Start customizing me!')
 
 async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await update.message.reply_text('Help command - Add your own help text here!')
+    if update.message:
+        await update.message.reply_text('Help command - Add your own help text here!')
 
 async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    text = update.message.text
-    await update.message.reply_text(f'You said: {text}')
+    if update.message and update.message.text:
+        text = update.message.text
+        await update.message.reply_text(f'You said: {text}')
 
 def main():
     if not BOT_TOKEN:
